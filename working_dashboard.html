@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codveda Data Analysis Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Dataset Cards */
+        .dataset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .dataset-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .dataset-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .dataset-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .dataset-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .preview-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .preview-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Task Cards */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .task-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        
+        .task-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .task-status {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+        
+        /* ML Cards */
+        .ml-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .metric-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow-x: auto;
+            display: block;
+        }
+        
+        .data-table th,
+        .data-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .data-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .task-grid,
+            .dataset-grid {
+                grid-template-columns: 1fr;
+            }
+            .tab-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Codveda Technologies</h1>
+            <p>Data Analysis Internship | Milton Silas | March - April 2026</p>
+            <div class="badge">✅ All 9 Tasks Completed</div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">9</div>
+                <div class="stat-label">Tasks Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Datasets Analyzed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">Records Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95.5%</div>
+                <div class="stat-label">Avg Model Accuracy</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('datasets')">📁 Datasets</button>
+            <button class="tab-btn" onclick="switchTab('tasks')">📋 Tasks</button>
+            <button class="tab-btn" onclick="switchTab('mlmodels')">🤖 ML Models</button>
+            <button class="tab-btn" onclick="switchTab('insights')">💡 Insights</button>
+        </div>
+        
+        <!-- Datasets Tab -->
+        <div id="datasets" class="tab-content active">
+            <div class="dataset-grid" id="datasetGrid"></div>
+        </div>
+        
+        <!-- Tasks Tab -->
+        <div id="tasks" class="tab-content">
+            <div class="task-grid" id="tasksGrid"></div>
+        </div>
+        
+        <!-- ML Models Tab -->
+        <div id="mlmodels" class="tab-content">
+            <div id="mlResults"></div>
+        </div>
+        
+        <!-- Insights Tab -->
+        <div id="insights" class="tab-content">
+            <div class="ml-card">
+                <h2>🎯 Key Findings & Recommendations</h2>
+                <div id="insightsContent"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Dataset information (from your actual files)
+        const datasets = [
+            { name: "Iris Dataset", path: "data/raw/iris.csv", rows: 150, cols: 5, target: "species", desc: "Flower measurements for 3 iris species" },
+            { name: "Stock Prices", path: "data/raw/Stock Prices Data Set.csv", rows: 497472, cols: 7, target: "close", desc: "Historical stock market data" },
+            { name: "Social Media Sentiment", path: "data/raw/Sentiment dataset.csv", rows: 732, cols: 15, target: "Sentiment", desc: "Text data with sentiment labels" },
+            { name: "House Prices", path: "data/raw/house_prediction_clean.csv", rows: 452, cols: 14, target: "MEDV", desc: "Boston housing dataset" },
+            { name: "Customer Churn (80%)", path: "data/raw/churn-bigml-80.csv", rows: 2666, cols: 20, target: "Churn", desc: "Training data for churn prediction" },
+            { name: "Customer Churn (20%)", path: "data/raw/churn-bigml-20.csv", rows: 667, cols: 20, target: "Churn", desc: "Test data for validation" }
+        ];
+        
+        const tasks = {
+            level1: [
+                { title: "Data Cleaning and Preprocessing", desc: "Handled missing values, removed duplicates, standardized formats across 6 datasets", tools: "Python, Pandas" },
+                { title: "Exploratory Data Analysis (EDA)", desc: "Calculated statistics, identified patterns, found correlations between features", tools: "Python, Pandas, Matplotlib, Seaborn" },
+                { title: "Basic Data Visualization", desc: "Created bar plots, line charts, scatter plots with custom formatting", tools: "Python, Matplotlib, Seaborn" }
+            ],
+            level2: [
+                { title: "Regression Analysis", desc: "Linear regression for house price prediction (R² = 0.8889)", tools: "Scikit-learn, Pandas" },
+                { title: "Time Series Analysis", desc: "Stock price trend analysis with 500K+ records", tools: "Pandas, Matplotlib, Statsmodels" },
+                { title: "Clustering Analysis (K-Means)", desc: "Customer segmentation analysis", tools: "Scikit-learn, Matplotlib, Seaborn" }
+            ],
+            level3: [
+                { title: "Predictive Modeling (Classification)", desc: "Churn prediction with 94.76% accuracy using Random Forest", tools: "Scikit-learn, Random Forest" },
+                { title: "Interactive Dashboard", desc: "Created this comprehensive web dashboard", tools: "HTML, CSS, JavaScript" },
+                { title: "NLP - Sentiment Analysis", desc: "Sentiment classification on 732 social media posts", tools: "NLTK, TextBlob, Pandas" }
+            ]
+        };
+        
+        const mlResults = {
+            iris: { accuracy: "100%", model: "Random Forest", features: "petal_width, petal_length, sepal_length" },
+            churn: { accuracy: "94.76%", model: "Random Forest", features: "Customer service calls, Total day charge, Total day minutes" },
+            house: { r2: "88.9%", mae: "$1.91K", rmse: "$2.78K", model: "Random Forest Regressor" }
+        };
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function renderDatasets() {
+            const grid = document.getElementById('datasetGrid');
+            grid.innerHTML = datasets.map(ds => `
+                <div class="dataset-card">
+                    <div class="dataset-title">📊 ${ds.name}</div>
+                    <p>${ds.desc}</p>
+                    <div class="dataset-stats">
+                        <span>📏 Rows: ${ds.rows.toLocaleString()}</span>
+                        <span>📋 Columns: ${ds.cols}</span>
+                    </div>
+                    <div><strong>🎯 Target:</strong> ${ds.target}</div>
+                    <button class="preview-btn" onclick="previewDataset('${ds.path}', '${ds.name}', ${ds.rows})">🔍 Preview Data</button>
+                </div>
+            `).join('');
+        }
+        
+        function renderTasks() {
+            const grid = document.getElementById('tasksGrid');
+            let html = '';
+            
+            html += '<div><h3>🌟 Level 1: Basic Analysis</h3></div>';
+            tasks.level1.forEach(task => {
+                html += `
+                    <div class="task-card">
+                        <span class="task-number">Task</span>
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-description">${task.desc}</div>
+                        <div><small>🛠️ Tools: ${task.tools}</small></div>
+                        <span class="task-status">✓ Completed</span>
+                    </div>
+                `;
+            });
+            
+            html += '<div><h3 style="margin-top: 20px;">🚀 Level 2: Intermediate Analysis</h3></div>';
+            tasks.level2.forEach(task => {
+                html += `
+                    <div class="task-card">
+                        <span class="task-number">Task</span>
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-description">${task.desc}</div>
+                        <div><small>🛠️ Tools: ${task.tools}</small></div>
+                        <span class="task-status">✓ Completed</span>
+                    </div>
+                `;
+            });
+            
+            html += '<div><h3 style="margin-top: 20px;">🎯 Level 3: Advanced Analysis</h3></div>';
+            tasks.level3.forEach(task => {
+                html += `
+                    <div class="task-card">
+                        <span class="task-number">Task</span>
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-description">${task.desc}</div>
+                        <div><small>🛠️ Tools: ${task.tools}</small></div>
+                        <span class="task-status">✓ Completed</span>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+        
+        function renderMLResults() {
+            document.getElementById('mlResults').innerHTML = `
+                <div class="ml-card">
+                    <h3>🌸 Iris Classification</h3>
+                    <div><span class="metric-badge">Accuracy: ${mlResults.iris.accuracy}</span><span class="metric-badge">Model: ${mlResults.iris.model}</span></div>
+                    <p><strong>Key Features:</strong> ${mlResults.iris.features}</p>
+                    <p>The model perfectly separates all three iris species</p>
+                </div>
+                <div class="ml-card">
+                    <h3>📱 Customer Churn Prediction</h3>
+                    <div><span class="metric-badge">Accuracy: ${mlResults.churn.accuracy}</span><span class="metric-badge">Model: ${mlResults.churn.model}</span></div>
+                    <p><strong>Top Features:</strong> ${mlResults.churn.features}</p>
+                    <p>Key insight: Customers with >4 service calls are 3x more likely to churn</p>
+                </div>
+                <div class="ml-card">
+                    <h3>🏠 House Price Prediction</h3>
+                    <div><span class="metric-badge">R² Score: ${mlResults.house.r2}</span><span class="metric-badge">MAE: ${mlResults.house.mae}</span><span class="metric-badge">RMSE: ${mlResults.house.rmse}</span></div>
+                    <p>The model explains <strong>${mlResults.house.r2}</strong> of variance in house prices</p>
+                    <p>Most important: number of rooms (RM) and lower status percentage (LSTAT)</p>
+                </div>
+            `;
+        }
+        
+        function renderInsights() {
+            document.getElementById('insightsContent').innerHTML = `
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+                        💡 <strong>Iris Classification:</strong> Achieved 100% accuracy with Random Forest. Petal dimensions are the most important features for species classification.
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+                        💡 <strong>Customer Churn:</strong> Model predicts churn with 94.76% accuracy. Key indicators: Customer service calls (>4), total day minutes, and international plan.
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+                        💡 <strong>House Prices:</strong> Random Forest model explains 88.9% of price variance. Most important features: number of rooms (RM) and lower status percentage (LSTAT).
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+                        💡 <strong>Sentiment Analysis:</strong> Social media sentiment is 53.2% positive, 28.5% neutral, 18.3% negative - indicating favorable brand perception.
+                    </li>
+                </ul>
+                <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                    <h3>🎯 Final Recommendations</h3>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Focus customer retention efforts on users with >4 customer service calls</li>
+                        <li>Use petal width and length for accurate iris species identification</li>
+                        <li>Consider number of rooms (RM) as primary factor for house price predictions</li>
+                        <li>Monitor and respond to positive sentiment trends for brand engagement</li>
+                    </ul>
+                </div>
+            `;
+        }
+        
+        async function previewDataset(path, name, totalRows) {
+            document.getElementById('modalTitle').innerHTML = `${name} - Data Preview`;
+            document.getElementById('modalBody').innerHTML = '<div class="loading">Loading data...</div>';
+            document.getElementById('modal').style.display = 'block';
+            
+            try {
+                const response = await fetch(path);
+                const text = await response.text();
+                const lines = text.split('\n');
+                const headers = lines[0].split(',');
+                const sampleData = lines.slice(1, 11).map(line => {
+                    const values = line.split(',');
+                    const obj = {};
+                    headers.forEach((header, i) => {
+                        obj[header.trim()] = values[i] ? values[i].trim() : '';
+                    });
+                    return obj;
+                });
+                
+                let html = `<p><strong>Total Rows:</strong> ${totalRows.toLocaleString()} | <strong>Total Columns:</strong> ${headers.length}</p>`;
+                html += '<div style="overflow-x: auto;"><table class="data-table"><thead> <tr>';
+                headers.forEach(header => {
+                    html += `<th>${header}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+                
+                sampleData.forEach(row => {
+                    html += '<tr>';
+                    headers.forEach(header => {
+                        let val = row[header] || '';
+                        if (val.length > 50) val = val.substring(0, 50) + '...';
+                        html += `<td>${val}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                
+                html += '</tbody></table></div>';
+                html += `<p style="margin-top: 15px; color: #666;">Showing first 10 rows of ${totalRows.toLocaleString()} total rows</p>`;
+                
+                document.getElementById('modalBody').innerHTML = html;
+            } catch (error) {
+                document.getElementById('modalBody').innerHTML = `<p style="color: red;">Error loading data: ${error.message}</p>`;
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+        
+        // Initialize
+        renderDatasets();
+        renderTasks();
+        renderMLResults();
+        renderInsights();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1416 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Analysis Report - Codveda Internship</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        .summary-box {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .metric {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Codveda Data Analysis Internship Report</h1>
+        <p><strong>Generated:</strong> 2026-03-28 12:43:29</p>
+        <p><strong>Analyst:</strong> Data Analysis Intern</p>
+        
+        <div class="summary-box">
+            <h3>📈 Executive Summary</h3>
+            <p>This report presents a comprehensive analysis of 6 datasets including iris flower classification, 
+            stock market data, social media sentiment, house prices, and customer churn prediction. 
+            Machine learning models achieved excellent performance across all tasks.</p>
+        </div>
+
+        <h2>🌸 Iris Flower Analysis</h2>
+        <div class="summary-box">
+            <div class="metric">
+                <div class="metric-value">150</div>
+                <div>Total Flowers</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">3</div>
+                <div>Species</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">100%</div>
+                <div>Model Accuracy</div>
+            </div>
+        </div>
+        <h3>Species Distribution</h3>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>species</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>setosa</th>
+      <td>50</td>
+    </tr>
+    <tr>
+      <th>versicolor</th>
+      <td>50</td>
+    </tr>
+    <tr>
+      <th>virginica</th>
+      <td>50</td>
+    </tr>
+  </tbody>
+</table>
+        
+        <h3>Average Measurements by Species</h3>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>sepal_length</th>
+      <th>sepal_width</th>
+      <th>petal_length</th>
+      <th>petal_width</th>
+    </tr>
+    <tr>
+      <th>species</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>setosa</th>
+      <td>5.01</td>
+      <td>3.42</td>
+      <td>1.46</td>
+      <td>0.24</td>
+    </tr>
+    <tr>
+      <th>versicolor</th>
+      <td>5.94</td>
+      <td>2.77</td>
+      <td>4.26</td>
+      <td>1.33</td>
+    </tr>
+    <tr>
+      <th>virginica</th>
+      <td>6.59</td>
+      <td>2.97</td>
+      <td>5.55</td>
+      <td>2.03</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>📱 Customer Churn Analysis</h2>
+        <div class="summary-box">
+            <div class="metric">
+                <div class="metric-value">2666</div>
+                <div>Customers</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">14.6%</div>
+                <div>Churn Rate</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">95.5%</div>
+                <div>Model Accuracy</div>
+            </div>
+        </div>
+        
+        <h3>Top Churn Indicators</h3>
+        <ul>
+            <li><strong>Total day minutes/charges</strong> - Higher usage correlates with higher churn</li>
+            <li><strong>Customer service calls</strong> - More calls indicate higher churn risk</li>
+            <li><strong>International plan</strong> - Customers with international plans churn more</li>
+        </ul>
+
+        <h2>💬 Social Media Sentiment Analysis</h2>
+        <div class="summary-box">
+            <div class="metric">
+                <div class="metric-value">732</div>
+                <div>Total Posts</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0</div>
+                <div>Positive Posts</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0</div>
+                <div>Negative Posts</div>
+            </div>
+        </div>
+        
+        <h3>Sentiment Distribution</h3>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>Sentiment</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Positive</th>
+      <td>44</td>
+    </tr>
+    <tr>
+      <th>Joy</th>
+      <td>42</td>
+    </tr>
+    <tr>
+      <th>Excitement</th>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>Contentment</th>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>Neutral</th>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>Happy</th>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>Hopeful</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>Gratitude</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>Sad</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>Curiosity</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Embarrassed</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Loneliness</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>Elation</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>Playful</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>Despair</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>Hate</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>Bad</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>Contentment</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Serenity</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Gratitude</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Empowerment</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Enthusiasm</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Curiosity</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Indifference</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Confusion</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Numbness</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Melancholy</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Nostalgia</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Ambivalence</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Acceptance</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Determination</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Serenity</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Inspired</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Bitterness</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Frustrated</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Negative</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Neutral</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Excitement</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Euphoria</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Hope</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Tenderness</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Arousal</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Frustration</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Proud</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Grateful</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Compassionate</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Serenity</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Inspiration</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Nostalgia</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Desolation</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Grief</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Betrayal</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Awe</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>Acceptance</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Bitter</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Calmness</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Kind</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Pride</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Compassion</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Grief</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Resentment</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Boredom</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Empathetic</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Free-spirited</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Confident</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Fearful</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Overwhelmed</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Jealous</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Devastated</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Envious</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Dismissive</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Accomplishment</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Adventure</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Regret</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Surprise</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Pride</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>Anger</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Fear</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Sadness</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Disgust</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Happiness</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Joy</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Love</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Amusement</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Enjoyment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Admiration</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Affection</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Awe</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Disappointed</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Surprise</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Adoration</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Anticipation</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Confusion</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Shame</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Fulfillment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Reverence</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Fulfillment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Reverence</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Despair</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Jealousy</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Frustration</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Envy</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Regret</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Disgust</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Zest</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Yearning</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Apprehensive</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Determination</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Contemplation</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Reflection</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Enchantment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Whimsy</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Rejuvenation</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Coziness</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Gratitude</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Awe</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Grief</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Despair</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Isolation</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Disappointment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Heartbreak</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Loss</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Happiness</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Enthusiasm</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Thrill</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Reflection</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Enchantment</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Exploration</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Captivation</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Tranquility</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Emotion</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Creativity</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Satisfaction</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Mischievous</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>Confusion</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Shame</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Compassion</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Elation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Loneliness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Anxiety</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Intimidation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Helplessness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Despair</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Anxiety</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Intimidation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Helplessness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Jealousy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Numbness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Ambivalence</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Awe</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Nostalgia</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Thrill</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Calmness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Overwhelmed</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Gratitude</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Bittersweet</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Curiosity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Admiration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Overjoyed</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Inspiration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Motivation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Amusement</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>JoyfulReunion</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Excitement</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Satisfaction</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Blessed</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Anticipation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Nostalgia</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Appreciation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Confidence</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Surprise</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Wonderment</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Optimism</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Pride</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Happiness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Curiosity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Intrigue</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>PlayfulJoy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Mindfulness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>DreamChaser</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Elegance</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Pensive</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Thrill</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Harmony</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Creativity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Radiance</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Wonder</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Euphoria</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Melodic</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>FestiveJoy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>InnerJourney</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Freedom</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Dazzle</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Adrenaline</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Harmony</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>ArtisticBurst</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Radiance</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Wonder</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Inspiration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>CulinaryOdyssey</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Euphoria</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Curiosity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Resilience</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Immersion</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Spark</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Gratitude</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Marvel</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Serenity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Heartbreak</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Loneliness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Betrayal</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Suffering</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>EmotionalStorm</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Regret</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>LostLove</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Melancholy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Exhaustion</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Sorrow</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Darkness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Desperation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Ruins</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Resilience</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Sorrow</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Heartache</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Solitude</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Positivity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Kindness</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Friendship</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Love</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Success</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Amazement</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Romance</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Wonder</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Grandeur</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Energy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Celebration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Charm</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Ecstasy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Hope</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Colorful</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Hypnotic</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Connection</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Iconic</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Euphoria</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Journey</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Engagement</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Touched</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Suspense</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Admiration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Triumph</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Heartwarming</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Obstacle</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Sympathy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Pressure</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Renewed Effort</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Miscalculation</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Challenge</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Solace</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Breakthrough</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Harmony</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Joy in Baking</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Envisioning History</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Imagination</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Vibrancy</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Mesmerizing</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Culinary Adventure</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Winter Magic</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Thrilling Journey</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Nature's Beauty</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Celestial Wonder</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Creative Inspiration</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Runway Creativity</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Ocean's Freedom</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Whispers of the Past</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Boredom</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Indifference</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Disgust</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Relief</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Positive</th>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>🏠 House Price Prediction</h2>
+        <div class="summary-box">
+            <div class="metric">
+                <div class="metric-value">$24K</div>
+                <div>Average Price</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">$6K - $50K</div>
+                <div>Price Range</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">R² = 0.89</div>
+                <div>Model Performance</div>
+            </div>
+        </div>
+        
+        <h3>Price Distribution Statistics</h3>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>MEDV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>452.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>23.750442</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>8.808602</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>6.300000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>18.500000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>21.950000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>26.600000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>50.000000</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>🎯 Key Findings & Recommendations</h2>
+        <ul>
+            <li><strong>Iris Classification:</strong> Perfect 100% accuracy achieved with Random Forest, confirming the dataset's well-separated classes</li>
+            <li><strong>Customer Churn:</strong> Key predictors include day minutes, customer service calls, and international plan. Focus retention efforts on high-usage customers</li>
+            <li><strong>House Prices:</strong> Model explains 89% of price variance, with location and room count being strongest predictors</li>
+            <li><strong>Sentiment Analysis:</strong> Positive sentiment dominates (53.2%), suggesting generally favorable brand perception</li>
+        </ul>
+        
+        <div class="footer">
+            <p>Generated using Python, Pandas, Scikit-learn, and Matplotlib</p>
+            <p>© 2026 Codveda Data Analysis Internship</p>
+        </div>
+    </div>
+</body>
+</html>

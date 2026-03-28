@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Codveda Data Analysis Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            color: #1e3c72;
+            margin: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .dataset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .dataset-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #1e3c72;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 10px;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #2a5298;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Codveda Data Analysis Dashboard</h1>
+            <p>Milton Silas | Data Analysis Intern | March-April 2026</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="datasetsCount">0</div>
+                <div>Datasets</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRows">0</div>
+                <div>Total Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="modelsCount">0</div>
+                <div>Models Trained</div>
+            </div>
+        </div>
+        
+        <h2 style="color: white;">📁 Available Datasets</h2>
+        <div id="datasetGrid" class="dataset-grid"></div>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5000';
+        
+        async function loadDatasets() {
+            try {
+                const response = await fetch(`${API_BASE}/api/datasets`);
+                const datasets = await response.json();
+                
+                document.getElementById('datasetsCount').innerText = datasets.length;
+                let totalRows = datasets.reduce((sum, d) => sum + d.rows, 0);
+                document.getElementById('totalRows').innerText = totalRows.toLocaleString();
+                
+                const grid = document.getElementById('datasetGrid');
+                grid.innerHTML = datasets.map(ds => `
+                    <div class="dataset-card">
+                        <h3>${ds.name}</h3>
+                        <p>${ds.desc}</p>
+                        <p><strong>Rows:</strong> ${ds.rows.toLocaleString()}</p>
+                        <p><strong>Columns:</strong> ${ds.cols}</p>
+                        <p><strong>Target:</strong> ${ds.target}</p>
+                        <button onclick="previewDataset('${ds.path}', '${ds.name}')">Preview Data</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading datasets:', error);
+                document.getElementById('datasetGrid').innerHTML = `
+                    <div class="dataset-card">
+                        <h3>⚠️ Connection Error</h3>
+                        <p>Make sure the server is running:</p>
+                        <code>python src/app.py</code>
+                    </div>
+                `;
+            }
+        }
+        
+        async function previewDataset(path, name) {
+            document.getElementById('modalTitle').innerHTML = `${name} - Data Preview`;
+            document.getElementById('modalBody').innerHTML = '<div class="loading">Loading data...</div>';
+            document.getElementById('modal').style.display = 'block';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/data?file=${encodeURIComponent(path)}&limit=10`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    document.getElementById('modalBody').innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
+                    return;
+                }
+                
+                let html = `<p><strong>Total Rows:</strong> ${data.total_rows.toLocaleString()}</p>`;
+                html += '<table><thead><tr>';
+                data.columns.forEach(col => {
+                    html += `<th>${col}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+                
+                data.data.forEach(row => {
+                    html += '<tr>';
+                    data.columns.forEach(col => {
+                        let val = row[col];
+                        if (val === null || val === undefined) val = '';
+                        if (typeof val === 'number') val = val.toFixed(4);
+                        html += `<td>${String(val).substring(0, 50)}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                
+                html += '</tbody></table>';
+                html += `<p style="margin-top: 10px;">Showing first 10 rows of ${data.total_rows.toLocaleString()}</p>`;
+                
+                document.getElementById('modalBody').innerHTML = html;
+            } catch (error) {
+                document.getElementById('modalBody').innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        async function loadModels() {
+            try {
+                const response = await fetch(`${API_BASE}/api/models/status`);
+                const data = await response.json();
+                document.getElementById('modelsCount').innerText = data.models.length;
+            } catch (error) {
+                console.error('Error loading models:', error);
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+        
+        loadDatasets();
+        loadModels();
+        
+        // Refresh every 30 seconds
+        setInterval(() => {
+            loadModels();
+        }, 30000);
+    </script>
+</body>
+</html>
