@@ -1,51 +1,31 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.so
 .Python
 env/
 venv/
-venv311/
 *.egg-info/
-dist/
-build/
 
 # IDE
 .vscode/
 .idea/
 *.swp
-*.swo
 
-# Data files
-*.csv
-*.xlsx
-!data/raw/*.csv
-!data/processed/*.csv
-
-# Models
+# Large files
 *.pkl
 *.joblib
 *.h5
-*.pb
-
-# Outputs
-outputs/plots/
-outputs/processed/
-outputs/reports/
+*.model
 
 # Logs
 logs/
 *.log
 
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb
-
 # OS
 .DS_Store
 Thumbs.db
 
-# Environment
-.env
-*.local
+# Temp
+*.tmp
+*.bak
