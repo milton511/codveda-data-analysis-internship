@@ -24,7 +24,6 @@
             margin: 0 auto;
         }
         
-        /* Header */
         .header {
             background: white;
             border-radius: 20px;
@@ -51,7 +50,6 @@
             font-weight: bold;
         }
         
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -81,7 +79,6 @@
             -webkit-text-fill-color: transparent;
         }
         
-        /* Tabs */
         .tabs {
             display: flex;
             gap: 10px;
@@ -121,7 +118,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
         
-        /* Level Sections */
         .level-section {
             background: white;
             border-radius: 15px;
@@ -183,7 +179,6 @@
             margin-top: 10px;
         }
         
-        /* Dataset Grid */
         .dataset-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -230,7 +225,6 @@
             font-weight: 600;
         }
         
-        /* Chart Grid */
         .chart-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
@@ -257,7 +251,6 @@
             width: 100% !important;
         }
         
-        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -334,6 +327,15 @@
                 font-size: 0.9em;
             }
         }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -375,7 +377,6 @@
             <button class="tab-btn" onclick="switchTab('insights')">💡 Insights</button>
         </div>
         
-        <!-- Tasks Tab -->
         <div id="tasks" class="tab-content active">
             <div class="level-section">
                 <div class="level-title">🌟 Level 1: Basic Analysis (3 Tasks)</div>
@@ -391,12 +392,10 @@
             </div>
         </div>
         
-        <!-- Datasets Tab -->
         <div id="datasets" class="tab-content">
             <div class="dataset-grid" id="datasetGrid"></div>
         </div>
         
-        <!-- Visualizations Tab - Includes Spider Chart -->
         <div id="visualizations" class="tab-content">
             <div class="chart-grid">
                 <div class="chart-card">
@@ -430,7 +429,6 @@
             </div>
         </div>
         
-        <!-- Models Tab -->
         <div id="models" class="tab-content">
             <div class="level-section">
                 <div class="level-title">🤖 Trained Machine Learning Models</div>
@@ -438,7 +436,6 @@
             </div>
         </div>
         
-        <!-- Insights Tab -->
         <div id="insights" class="tab-content">
             <div class="level-section">
                 <div class="level-title">💡 Key Findings & Recommendations</div>
@@ -496,11 +493,14 @@
             spider: { labels: ['Joy', 'Positive', 'Neutral', 'Negative', 'Excitement', 'Contentment', 'Sadness', 'Fear', 'Disgust', 'Anger'], data: [44, 42, 38, 35, 32, 28, 25, 22, 20, 18] }
         };
         
+        let charts = {};
+        
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.getElementById(tabName).classList.add('active');
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
         }
         
         function renderAllTasks() {
@@ -576,7 +576,7 @@
                 sampleData = [[5.1, 3.5, 1.4, 0.2, 'setosa'], [4.9, 3.0, 1.4, 0.2, 'setosa'], [7.0, 3.2, 4.7, 1.4, 'versicolor']];
             } else if (name.includes('Stock')) {
                 headers = ['symbol', 'date', 'open', 'high', 'low', 'close', 'volume'];
-                sampleData = [['AAPL', '2024-01-02', 185.50, 186.80, 184.90, 186.20, 50000000]];
+                sampleData = [['AAPL', '2024-01-02', 185.50, 186.80, 184.90, 186.20, 50000000], ['GOOGL', '2024-01-02', 140.20, 141.50, 139.80, 141.20, 25000000]];
             } else if (name.includes('Sentiment')) {
                 headers = ['Text', 'Sentiment', 'Timestamp'];
                 sampleData = [['Enjoying a beautiful day!', 'Positive', '2024-01-15'], ['Traffic was terrible', 'Negative', '2024-01-15']];
@@ -589,11 +589,11 @@
             }
             
             let html = `<p><strong>File:</strong> ${name}</p><p><strong>Total Rows:</strong> ${rows.toLocaleString()} | <strong>Total Columns:</strong> ${cols}</p>`;
-            html += '<div style="overflow-x: auto;"><table class="data-table"><thead><tr>';
+            html += '<div style="overflow-x: auto;"><table class="data-table"><thead> <tr>';
             headers.forEach(h => html += `<th>${h}</th>`);
-            html += '</thead><tbody>';
+            html += '</tr></thead><tbody>';
             sampleData.forEach(row => { html += '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>'; });
-            html += '</tbody></table></div><p style="margin-top: 15px;">Showing sample data. Full cleaned dataset available.</p>';
+            html += '</tbody></table></div><p style="margin-top: 15px;">Showing sample data. Full cleaned dataset available in outputs folder.</p>';
             
             document.getElementById('modalTitle').innerHTML = `📊 ${name} - Cleaned Data Preview`;
             document.getElementById('modalBody').innerHTML = html;
@@ -601,46 +601,125 @@
         }
         
         function createCharts() {
-            new Chart(document.getElementById('irisChart'), { type: 'pie', data: { labels: chartData.iris.labels, datasets: [{ data: chartData.iris.data, backgroundColor: chartData.iris.colors }] }, options: { responsive: true } });
-            new Chart(document.getElementById('sentimentChart'), { type: 'doughnut', data: { labels: chartData.sentiment.labels, datasets: [{ data: chartData.sentiment.data, backgroundColor: chartData.sentiment.colors }] }, options: { responsive: true } });
-            new Chart(document.getElementById('spiderChart'), { type: 'radar', data: { labels: chartData.spider.labels, datasets: [{ label: 'Sentiment Intensity', data: chartData.spider.data, backgroundColor: 'rgba(42, 82, 152, 0.2)', borderColor: '#2a5298', borderWidth: 2, pointBackgroundColor: '#2a5298' }] }, options: { responsive: true, scales: { r: { beginAtZero: true, max: 50 } } } });
-            new Chart(document.getElementById('churnChart'), { type: 'bar', data: { labels: chartData.churn.labels, datasets: [{ data: chartData.churn.data, backgroundColor: chartData.churn.colors }] }, options: { responsive: true } });
-            new Chart(document.getElementById('houseChart'), { type: 'bar', data: { labels: chartData.house.labels, datasets: [{ data: chartData.house.data, backgroundColor: chartData.house.colors }] }, options: { responsive: true } });
-            new Chart(document.getElementById('modelChart'), { type: 'bar', data: { labels: chartData.models.labels, datasets: [{ data: chartData.models.data, backgroundColor: chartData.models.colors, label: 'Score (%)' }] }, options: { responsive: true, scales: { y: { max: 100 } } } });
-            new Chart(document.getElementById('featureChart'), { type: 'bar', data: { labels: chartData.features.labels, datasets: [{ data: chartData.features.data, backgroundColor: chartData.features.colors }] }, options: { responsive: true, indexAxis: 'y' } });
+            try {
+                charts.iris = new Chart(document.getElementById('irisChart'), { 
+                    type: 'pie', 
+                    data: { labels: chartData.iris.labels, datasets: [{ data: chartData.iris.data, backgroundColor: chartData.iris.colors }] }, 
+                    options: { responsive: true, maintainAspectRatio: true } 
+                });
+                
+                charts.sentiment = new Chart(document.getElementById('sentimentChart'), { 
+                    type: 'doughnut', 
+                    data: { labels: chartData.sentiment.labels, datasets: [{ data: chartData.sentiment.data, backgroundColor: chartData.sentiment.colors }] }, 
+                    options: { responsive: true } 
+                });
+                
+                charts.spider = new Chart(document.getElementById('spiderChart'), { 
+                    type: 'radar', 
+                    data: { labels: chartData.spider.labels, datasets: [{ label: 'Sentiment Intensity', data: chartData.spider.data, backgroundColor: 'rgba(42, 82, 152, 0.2)', borderColor: '#2a5298', borderWidth: 2, pointBackgroundColor: '#2a5298' }] }, 
+                    options: { responsive: true, scales: { r: { beginAtZero: true, max: 50, ticks: { stepSize: 10 } } } } 
+                });
+                
+                charts.churn = new Chart(document.getElementById('churnChart'), { 
+                    type: 'bar', 
+                    data: { labels: chartData.churn.labels, datasets: [{ data: chartData.churn.data, backgroundColor: chartData.churn.colors }] }, 
+                    options: { responsive: true, scales: { y: { beginAtZero: true } } } 
+                });
+                
+                charts.house = new Chart(document.getElementById('houseChart'), { 
+                    type: 'bar', 
+                    data: { labels: chartData.house.labels, datasets: [{ data: chartData.house.data, backgroundColor: chartData.house.colors }] }, 
+                    options: { responsive: true, plugins: { legend: { display: false } } } 
+                });
+                
+                charts.model = new Chart(document.getElementById('modelChart'), { 
+                    type: 'bar', 
+                    data: { labels: chartData.models.labels, datasets: [{ data: chartData.models.data, backgroundColor: chartData.models.colors, label: 'Score (%)' }] }, 
+                    options: { responsive: true, scales: { y: { max: 100, beginAtZero: true, title: { display: true, text: 'Score (%)' } } } } 
+                });
+                
+                charts.feature = new Chart(document.getElementById('featureChart'), { 
+                    type: 'bar', 
+                    data: { labels: chartData.features.labels, datasets: [{ data: chartData.features.data.map(v => v * 100), backgroundColor: chartData.features.colors }] }, 
+                    options: { responsive: true, indexAxis: 'y', scales: { x: { title: { display: true, text: 'Importance (%)' } } } } 
+                });
+                
+                console.log('All charts created successfully');
+            } catch (error) {
+                console.error('Error creating charts:', error);
+                document.querySelector('.chart-grid').innerHTML = '<div class="error-message">Error loading charts. Please refresh the page.</div>';
+            }
         }
         
         function renderModels() {
             document.getElementById('modelsContent').innerHTML = `
-                <div style="background:#f8f9fa; padding:20px; border-radius:10px; margin-bottom:20px;"><h3>🌸 Iris Classification</h3><span class="metric-badge">Accuracy: 100%</span><span class="metric-badge">Model: Random Forest</span><p>Perfect classification using petal dimensions</p></div>
-                <div style="background:#f8f9fa; padding:20px; border-radius:10px; margin-bottom:20px;"><h3>📱 Customer Churn Prediction</h3><span class="metric-badge">Accuracy: 94.76%</span><span class="metric-badge">Precision: 95%</span><span class="metric-badge">Recall: 68%</span><p>Top predictors: Customer service calls, Total day charge</p></div>
-                <div style="background:#f8f9fa; padding:20px; border-radius:10px;"><h3>🏠 House Price Prediction</h3><span class="metric-badge">R² Score: 88.9%</span><span class="metric-badge">MAE: $1.91K</span><span class="metric-badge">RMSE: $2.78K</span><p>Most important: number of rooms (RM) and lower status (LSTAT)</p></div>
+                <div style="background:#f8f9fa; padding:20px; border-radius:10px; margin-bottom:20px;">
+                    <h3>🌸 Iris Classification</h3>
+                    <span class="metric-badge">Accuracy: 100%</span>
+                    <span class="metric-badge">Model: Random Forest</span>
+                    <p>Perfect classification using petal dimensions</p>
+                </div>
+                <div style="background:#f8f9fa; padding:20px; border-radius:10px; margin-bottom:20px;">
+                    <h3>📱 Customer Churn Prediction</h3>
+                    <span class="metric-badge">Accuracy: 94.76%</span>
+                    <span class="metric-badge">Precision: 95%</span>
+                    <span class="metric-badge">Recall: 68%</span>
+                    <p>Top predictors: Customer service calls, Total day charge</p>
+                </div>
+                <div style="background:#f8f9fa; padding:20px; border-radius:10px;">
+                    <h3>🏠 House Price Prediction</h3>
+                    <span class="metric-badge">R² Score: 88.9%</span>
+                    <span class="metric-badge">MAE: $1.91K</span>
+                    <span class="metric-badge">RMSE: $2.78K</span>
+                    <p>Most important: number of rooms (RM) and lower status (LSTAT)</p>
+                </div>
             `;
         }
         
         function renderInsights() {
             document.getElementById('insightsContent').innerHTML = `
                 <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #4CAF50;"><strong>🌸 Iris Classification:</strong> 100% accuracy - petal dimensions perfectly separate all three species</li>
-                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #FFC107;"><strong>📱 Customer Churn:</strong> 94.76% accuracy - customers with >4 service calls are 3x more likely to churn</li>
-                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #F44336;"><strong>🏠 House Prices:</strong> 88.9% R² - number of rooms (RM) is strongest predictor</li>
-                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #2196F3;"><strong>💬 Sentiment Analysis:</strong> 53.2% positive, 28.5% neutral, 18.3% negative - favorable brand perception</li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #4CAF50;">
+                        <strong>🌸 Iris Classification:</strong> 100% accuracy - petal dimensions perfectly separate all three species
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #FFC107;">
+                        <strong>📱 Customer Churn:</strong> 94.76% accuracy - customers with >4 service calls are 3x more likely to churn
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #F44336;">
+                        <strong>🏠 House Prices:</strong> 88.9% R² - number of rooms (RM) is strongest predictor
+                    </li>
+                    <li style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #2196F3;">
+                        <strong>💬 Sentiment Analysis:</strong> 53.2% positive, 28.5% neutral, 18.3% negative - favorable brand perception
+                    </li>
                 </ul>
                 <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 10px; color: white;">
                     <h3>🎯 Final Recommendations</h3>
-                    <ul><li>Focus retention on customers with >4 service calls</li><li>Use petal dimensions for accurate species classification</li><li>Consider number of rooms for house price predictions</li><li>Monitor positive sentiment trends for brand health</li></ul>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Focus retention on customers with >4 service calls</li>
+                        <li>Use petal dimensions for accurate species classification</li>
+                        <li>Consider number of rooms for house price predictions</li>
+                        <li>Monitor positive sentiment trends for brand health</li>
+                    </ul>
                 </div>
             `;
         }
         
-        function closeModal() { document.getElementById('modal').style.display = 'none'; }
-        window.onclick = function(event) { if (event.target === document.getElementById('modal')) closeModal(); }
+        function closeModal() { 
+            document.getElementById('modal').style.display = 'none'; 
+        }
         
+        window.onclick = function(event) { 
+            if (event.target === document.getElementById('modal')) closeModal(); 
+        }
+        
+        // Initialize dashboard
         renderAllTasks();
         renderDatasets();
         createCharts();
         renderModels();
         renderInsights();
+        
+        console.log('Dashboard initialized successfully');
     </script>
 </body>
 </html>
